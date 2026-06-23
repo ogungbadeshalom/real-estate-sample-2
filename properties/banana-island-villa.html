@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5-Bedroom Waterfront Villa — Banana Island | Lekside Properties</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav class="nav-solid">
+    <a href="../index.html" class="logo">LEKSIDE</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+    <ul class="nav-links">
+      <li><a href="../index.html#properties">Properties</a></li>
+      <li><a href="../index.html#neighborhoods">Neighborhoods</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+      <li><a href="https://wa.me/2348123456789?text=I'm%20interested%20in%20the%20Banana%20Island%20villa" class="nav-cta-mobile">&#128222; Chat on WhatsApp</a></li>
+    </ul>
+    <a href="https://wa.me/2348123456789?text=I'm%20interested%20in%20the%20Banana%20Island%20villa" class="nav-cta">Chat on WhatsApp</a>
+  </nav>
+
+  <a href="https://wa.me/2348123456789?text=I'm%20interested%20in%20the%20Banana%20Island%20villa" class="whatsapp-float" aria-label="Chat on WhatsApp"><span>&#128222;</span></a>
+
+  <section class="prop-hero">
+    <div class="slider" id="slider">
+      <img class="slider-img active" src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1200" alt="Villa exterior">
+      <img class="slider-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200" alt="Living room">
+      <img class="slider-img" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200" alt="Bedroom">
+      <img class="slider-img" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200" alt="Exterior">
+    </div>
+    <button class="slider-btn slider-prev" onclick="slide(-1)">&#8249;</button>
+    <button class="slider-btn slider-next" onclick="slide(1)">&#8250;</button>
+    <div class="slider-dots" id="dots"></div>
+  </section>
+
+  <section class="prop-detail section section-light">
+    <div class="container">
+      <a href="../index.html#properties" class="back-link">&larr; Back to Properties</a>
+      <p class="eyebrow">Featured Property</p>
+      <h1>5-Bedroom Waterfront Villa</h1>
+      <p class="prop-meta">Banana Island, Lagos &middot; For Sale</p>
+      <p class="prop-price">&#8358;1,200,000,000</p>
+
+      <div class="prop-description">
+        <p>Presenting a magnificent 5-bedroom waterfront villa for sale on Banana Island, Lagos — the most exclusive address in West Africa. This architectural masterpiece sits on prime lagoon-front land with private jetty access, offering an unparalleled lifestyle of luxury and privacy.</p>
+        <p>The villa boasts expansive living spaces with 6-meter ceilings, a private infinity pool overlooking the lagoon, a fully equipped gourmet kitchen, and a home automation system throughout. Every bedroom is ensuite with custom marble finishes. The property includes staff quarters, a generator house, and a 3-car garage.</p>
+      </div>
+
+      <div class="prop-features">
+        <h2>Property Features</h2>
+        <ul>
+          <li>Prime Waterfront Location</li>
+          <li>Private Jetty Access</li>
+          <li>Infinity Pool</li>
+          <li>6-Meter Ceilings</li>
+          <li>Home Automation System</li>
+          <li>Gourmet Kitchen</li>
+          <li>Custom Marble Finishes</li>
+          <li>Staff Quarters</li>
+          <li>3-Car Garage</li>
+          <li>Generator House</li>
+          <li>24/7 Estate Security</li>
+          <li>Private Garden</li>
+        </ul>
+      </div>
+
+      <div class="prop-financials">
+        <h2>Financial Details</h2>
+        <p><strong>Price:</strong> &#8358;1,200,000,000</p>
+        <p><strong>Land Area:</strong> 2,500 sqm</p>
+        <p><strong>Built-up Area:</strong> 1,800 sqm</p>
+        <p><strong>Service Charge:</strong> &#8358;5,000,000/annum</p>
+      </div>
+
+      <div class="prop-cta">
+        <p>Experience true luxury. Arrange a private viewing with Chidi.</p>
+        <a href="https://wa.me/2348123456789?text=I'm%20interested%20in%20the%20Banana%20Island%20villa%20(%E2%82%A61%2C200%2C000%2C000)" class="btn btn-primary">&#128222; Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let currentSlide = 0;
+    const imgs = document.querySelectorAll('.slider-img');
+    const dotsContainer = document.getElementById('dots');
+
+    imgs.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => goToSlide(i);
+      dotsContainer.appendChild(dot);
+    });
+
+    function goToSlide(n) {
+      imgs.forEach(img => img.classList.remove('active'));
+      document.querySelectorAll('.slider-dot').forEach(d => d.classList.remove('active'));
+      currentSlide = n;
+      imgs[currentSlide].classList.add('active');
+      document.querySelectorAll('.slider-dot')[currentSlide].classList.add('active');
+    }
+
+    function slide(dir) {
+      goToSlide((currentSlide + dir + imgs.length) % imgs.length);
+    }
+
+    setInterval(() => slide(1), 5000);
+  </script>
+</body>
+</html>

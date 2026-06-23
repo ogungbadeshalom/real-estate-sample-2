@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4-Bedroom Luxury Duplex — Ikoyi | Lekside Properties</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav class="nav-solid">
+    <a href="../index.html" class="logo">LEKSIDE</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+    <ul class="nav-links">
+      <li><a href="../index.html#properties">Properties</a></li>
+      <li><a href="../index.html#neighborhoods">Neighborhoods</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+      <li><a href="https://wa.me/2348123456789?text=I'm%20interested%20in%20the%20Ikoyi%20duplex" class="nav-cta-mobile">&#128222; Chat on WhatsApp</a></li>
+    </ul>
+    <a href="https://wa.me/2348123456789?text=I'm%20interested%20in%20the%20Ikoyi%20duplex" class="nav-cta">Chat on WhatsApp</a>
+  </nav>
+
+  <a href="https://wa.me/2348123456789?text=I'm%20interested%20in%20the%20Ikoyi%20duplex" class="whatsapp-float" aria-label="Chat on WhatsApp"><span>&#128222;</span></a>
+
+  <section class="prop-hero">
+    <div class="slider" id="slider">
+      <img class="slider-img active" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200" alt="Living room">
+      <img class="slider-img" src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=1200" alt="Staircase">
+      <img class="slider-img" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200" alt="Bedroom">
+      <img class="slider-img" src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1200" alt="Exterior">
+    </div>
+    <button class="slider-btn slider-prev" onclick="slide(-1)">&#8249;</button>
+    <button class="slider-btn slider-next" onclick="slide(1)">&#8250;</button>
+    <div class="slider-dots" id="dots"></div>
+  </section>
+
+  <section class="prop-detail section section-light">
+    <div class="container">
+      <a href="../index.html#properties" class="back-link">&larr; Back to Properties</a>
+      <p class="eyebrow">Featured Property</p>
+      <h1>4-Bedroom Luxury Duplex</h1>
+      <p class="prop-meta">Ikoyi, Lagos &middot; For Sale</p>
+      <p class="prop-price">&#8358;680,000,000</p>
+
+      <div class="prop-description">
+        <p>Discover this exceptional 4-bedroom luxury duplex for sale in Ikoyi, Lagos, Nigeria — a premium residential investment in one of Lagos's most sought-after luxury enclaves. This sophisticated home features a fully fitted kitchen with modern appliances, ensuite bathrooms in all rooms, and a spa-like walk-in shower with water heater and bathtub for ultimate comfort.</p>
+        <p>Set within a secure gated estate with dedicated security house and excellent road network, this Ikoyi property offers the perfect blend of elegance, security, and accessibility for discerning buyers seeking prime real estate in Lagos.</p>
+      </div>
+
+      <div class="prop-features">
+        <h2>Property Features</h2>
+        <ul>
+          <li>Spacious Living Area</li>
+          <li>Fully Fitted Kitchen</li>
+          <li>Car Park</li>
+          <li>All Rooms Ensuite</li>
+          <li>Security House</li>
+          <li>Walk-in Shower</li>
+          <li>Water Heater</li>
+          <li>Bathtub</li>
+          <li>Good Road Network</li>
+          <li>Gated Estate</li>
+          <li>Visitor Parking</li>
+          <li>24/7 Power Supply</li>
+        </ul>
+      </div>
+
+      <div class="prop-financials">
+        <h2>Financial Details</h2>
+        <p><strong>Price:</strong> &#8358;680,000,000</p>
+        <p><strong>Service Charge:</strong> &#8358;2,500,000/annum</p>
+        <p><strong>Payment Plan:</strong> 70% upon signing, 30% upon handover</p>
+      </div>
+
+      <div class="prop-cta">
+        <p>Interested in this property? Speak directly with Chidi.</p>
+        <a href="https://wa.me/2348123456789?text=I'm%20interested%20in%20the%20Ikoyi%20duplex%20(%E2%82%A6680%2C000%2C000)" class="btn btn-primary">&#128222; Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let currentSlide = 0;
+    const imgs = document.querySelectorAll('.slider-img');
+    const dotsContainer = document.getElementById('dots');
+
+    imgs.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => goToSlide(i);
+      dotsContainer.appendChild(dot);
+    });
+
+    function goToSlide(n) {
+      imgs.forEach(img => img.classList.remove('active'));
+      document.querySelectorAll('.slider-dot').forEach(d => d.classList.remove('active'));
+      currentSlide = n;
+      imgs[currentSlide].classList.add('active');
+      document.querySelectorAll('.slider-dot')[currentSlide].classList.add('active');
+    }
+
+    function slide(dir) {
+      goToSlide((currentSlide + dir + imgs.length) % imgs.length);
+    }
+
+    setInterval(() => slide(1), 5000);
+  </script>
+</body>
+</html>

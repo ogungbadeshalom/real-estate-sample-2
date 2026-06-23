@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3-Bedroom Penthouse — VI | Lekside Properties</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav class="nav-solid">
+    <a href="../index.html" class="logo">LEKSIDE</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+    <ul class="nav-links">
+      <li><a href="../index.html#properties">Properties</a></li>
+      <li><a href="../index.html#neighborhoods">Neighborhoods</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+      <li><a href="https://wa.me/2348123456789?text=I'm%20interested%20in%20the%20VI%20penthouse" class="nav-cta-mobile">&#128222; Chat on WhatsApp</a></li>
+    </ul>
+    <a href="https://wa.me/2348123456789?text=I'm%20interested%20in%20the%20VI%20penthouse" class="nav-cta">Chat on WhatsApp</a>
+  </nav>
+
+  <a href="https://wa.me/2348123456789?text=I'm%20interested%20in%20the%20VI%20penthouse" class="whatsapp-float" aria-label="Chat on WhatsApp"><span>&#128222;</span></a>
+
+  <section class="prop-hero">
+    <div class="slider" id="slider">
+      <img class="slider-img active" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200" alt="Penthouse living">
+      <img class="slider-img" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200" alt="View">
+      <img class="slider-img" src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1200" alt="Terrace">
+      <img class="slider-img" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200" alt="House exterior">
+    </div>
+    <button class="slider-btn slider-prev" onclick="slide(-1)">&#8249;</button>
+    <button class="slider-btn slider-next" onclick="slide(1)">&#8250;</button>
+    <div class="slider-dots" id="dots"></div>
+  </section>
+
+  <section class="prop-detail section section-light">
+    <div class="container">
+      <a href="../index.html#properties" class="back-link">&larr; Back to Properties</a>
+      <p class="eyebrow">Featured Property</p>
+      <h1>3-Bedroom Penthouse</h1>
+      <p class="prop-meta">Victoria Island, Lagos &middot; For Rent</p>
+      <p class="prop-price">&#8358;45,000,000/yr</p>
+
+      <div class="prop-description">
+        <p>Discover this exceptional 3-bedroom penthouse for rent in Victoria Island, Lagos — the epitome of luxury urban living in Lagos's most prestigious business and residential district. This stunning top-floor residence offers panoramic views of the Lagos Lagoon and Atlantic coastline, with floor-to-ceiling windows that flood the space with natural light.</p>
+        <p>The penthouse features a grand living area with imported Italian finishes, a state-of-the-art open kitchen, and a private rooftop terrace perfect for entertaining. Located in a secure, serviced building with 24/7 concierge, this VI Lagos rental represents the pinnacle of sophisticated city living.</p>
+      </div>
+
+      <div class="prop-features">
+        <h2>Property Features</h2>
+        <ul>
+          <li>Panoramic Lagoon Views</li>
+          <li>Rooftop Terrace</li>
+          <li>Imported Italian Finishes</li>
+          <li>Open Plan Kitchen</li>
+          <li>Floor-to-Ceiling Windows</li>
+          <li>24/7 Concierge</li>
+          <li>Covered Parking</li>
+          <li>Central AC</li>
+          <li>Gym &amp; Pool Access</li>
+          <li>Backup Generator</li>
+          <li>High-Speed Internet</li>
+          <li>Service Elevator</li>
+        </ul>
+      </div>
+
+      <div class="prop-financials">
+        <h2>Financial Details</h2>
+        <p><strong>Rent:</strong> &#8358;45,000,000/annum</p>
+        <p><strong>Service Charge:</strong> &#8358;3,500,000/annum</p>
+        <p><strong>Lease Term:</strong> Minimum 2 years, renewable</p>
+        <p><strong>Security Deposit:</strong> 6 months rent</p>
+      </div>
+
+      <div class="prop-cta">
+        <p>Interested in this property? Schedule a viewing with Chidi.</p>
+        <a href="https://wa.me/2348123456789?text=I'm%20interested%20in%20the%20VI%20penthouse%20(%E2%82%A645%2C000%2C000%2Fyr)" class="btn btn-primary">&#128222; Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let currentSlide = 0;
+    const imgs = document.querySelectorAll('.slider-img');
+    const dotsContainer = document.getElementById('dots');
+
+    imgs.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => goToSlide(i);
+      dotsContainer.appendChild(dot);
+    });
+
+    function goToSlide(n) {
+      imgs.forEach(img => img.classList.remove('active'));
+      document.querySelectorAll('.slider-dot').forEach(d => d.classList.remove('active'));
+      currentSlide = n;
+      imgs[currentSlide].classList.add('active');
+      document.querySelectorAll('.slider-dot')[currentSlide].classList.add('active');
+    }
+
+    function slide(dir) {
+      goToSlide((currentSlide + dir + imgs.length) % imgs.length);
+    }
+
+    setInterval(() => slide(1), 5000);
+  </script>
+</body>
+</html>

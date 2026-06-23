@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prime Land Parcel — Lekki | Lekside Properties</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav class="nav-solid">
+    <a href="../index.html" class="logo">LEKSIDE</a>
+    <button class="menu-toggle" aria-label="Menu"><span></span></button>
+    <ul class="nav-links">
+      <li><a href="../index.html#properties">Properties</a></li>
+      <li><a href="../index.html#neighborhoods">Neighborhoods</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+      <li><a href="https://wa.me/2348123456789?text=I'm%20interested%20in%20the%20Lekki%20land" class="nav-cta-mobile">&#128222; Chat on WhatsApp</a></li>
+    </ul>
+    <a href="https://wa.me/2348123456789?text=I'm%20interested%20in%20the%20Lekki%20land" class="nav-cta">Chat on WhatsApp</a>
+  </nav>
+
+  <a href="https://wa.me/2348123456789?text=I'm%20interested%20in%20the%20Lekki%20land" class="whatsapp-float" aria-label="Chat on WhatsApp"><span>&#128222;</span></a>
+
+  <section class="prop-hero">
+    <div class="slider" id="slider">
+      <img class="slider-img active" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200" alt="Land view">
+      <img class="slider-img" src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200" alt="Estate landscape">
+      <img class="slider-img" src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1200" alt="City views">
+      <img class="slider-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200" alt="Development potential">
+    </div>
+    <button class="slider-btn slider-prev" onclick="slide(-1)">&#8249;</button>
+    <button class="slider-btn slider-next" onclick="slide(1)">&#8250;</button>
+    <div class="slider-dots" id="dots"></div>
+  </section>
+
+  <section class="prop-detail section section-light">
+    <div class="container">
+      <a href="../index.html#properties" class="back-link">&larr; Back to Properties</a>
+      <p class="eyebrow">Featured Property</p>
+      <h1>Prime Land Parcel</h1>
+      <p class="prop-meta">Lekki Phase 1, Lagos &middot; For Sale</p>
+      <p class="prop-price">&#8358;250,000,000</p>
+
+      <div class="prop-description">
+        <p>Exceptional land parcel for sale in Lekki Phase 1, Lagos — one of the fastest-growing and most desirable residential and commercial corridors on the Lagos mainland. This prime plot offers a rare opportunity to develop in a high-appreciation zone with excellent infrastructure and proximity to major amenities.</p>
+        <p>With valid C of O, survey plan, and all necessary documentation in place, this Lekki land is ready for immediate development — whether for a luxury residence, mixed-use development, or commercial investment. The area has seen consistent 20%+ annual appreciation over the past 5 years.</p>
+      </div>
+
+      <div class="prop-features">
+        <h2>Property Features</h2>
+        <ul>
+          <li>Prime Lekki Phase 1 Location</li>
+          <li>Certificate of Occupancy (C of O)</li>
+          <li>Survey Plan Available</li>
+          <li>Good Road Network</li>
+          <li>Drainage System in Place</li>
+          <li>Fenced and Surveyed</li>
+          <li>Close to Shopping Malls</li>
+          <li>Nearby Schools &amp; Hospitals</li>
+          <li>24/7 Security Patrol</li>
+          <li>Electricity Connected</li>
+          <li>Water Access</li>
+          <li>Ideal for Residential or Mixed-Use</li>
+        </ul>
+      </div>
+
+      <div class="prop-financials">
+        <h2>Financial Details</h2>
+        <p><strong>Price:</strong> &#8358;250,000,000</p>
+        <p><strong>Land Area:</strong> 1,200 sqm</p>
+        <p><strong>Title:</strong> C of O (Certificate of Occupancy)</p>
+        <p><strong>Annual Appreciation:</strong> 20%+ (5-year trend)</p>
+      </div>
+
+      <div class="prop-cta">
+        <p>Interested in this land? Discuss development potential with Chidi.</p>
+        <a href="https://wa.me/2348123456789?text=I'm%20interested%20in%20the%20Lekki%20land%20(%E2%82%A6250%2C000%2C000)" class="btn btn-primary">&#128222; Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let currentSlide = 0;
+    const imgs = document.querySelectorAll('.slider-img');
+    const dotsContainer = document.getElementById('dots');
+
+    imgs.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => goToSlide(i);
+      dotsContainer.appendChild(dot);
+    });
+
+    function goToSlide(n) {
+      imgs.forEach(img => img.classList.remove('active'));
+      document.querySelectorAll('.slider-dot').forEach(d => d.classList.remove('active'));
+      currentSlide = n;
+      imgs[currentSlide].classList.add('active');
+      document.querySelectorAll('.slider-dot')[currentSlide].classList.add('active');
+    }
+
+    function slide(dir) {
+      goToSlide((currentSlide + dir + imgs.length) % imgs.length);
+    }
+
+    setInterval(() => slide(1), 5000);
+  </script>
+</body>
+</html>
